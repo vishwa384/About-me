@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>vishwa - Software Engineer Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-main: #111111;
+        --text-main: #f4f4f4;
+        --accent: #eab308; /* A bold yellow */
+        --border-color: #f4f4f4;
+      }
+      html {
+        -ms-overflow-style: none; /* IE and Edge */
+        scrollbar-width: none; /* Firefox */
+      }
+      html::-webkit-scrollbar {
+        display: none; /* Chrome, Safari, Opera */
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: var(--bg-main);
+        color: var(--text-main);
+        overflow-x: hidden;
+      }
+      .accent-color {
+        color: var(--accent);
+      }
+      .bg-accent {
+        background-color: var(--accent);
+      }
+      .border-strong {
+        border: 2px solid var(--border-color);
+      }
+
+      /* Reveal on scroll */
+      .reveal {
+        opacity: 0;
+        filter: blur(5px);
+        transform: translateY(20px);
+        transition: opacity 0.8s, transform 0.8s, filter 0.8s;
+      }
+      .reveal.visible {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+      }
+
+      /* Marquee Animation */
+      .marquee {
+        overflow: hidden;
+        white-space: nowrap;
+        box-sizing: border-box;
+      }
+      .marquee-content {
+        display: inline-block;
+        animation: marquee 30s linear infinite;
+      }
+      @keyframes marquee {
+        0% {
+          transform: translateX(0%);
+        }
+        100% {
+          transform: translateX(-100%);
+        }
+      }
+
+      /* Horizontal Scroll Section */
+      .horizontal-scroll-wrapper {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-height: 100vh;
+      }
+      .horizontal-scroll-container {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 2rem;
+      }
+      .horizontal-scroll-container::-webkit-scrollbar {
+        height: 8px;
+      }
+      .horizontal-scroll-container::-webkit-scrollbar-track {
+        background: #2d2d2d;
+      }
+      .horizontal-scroll-container::-webkit-scrollbar-thumb {
+        background: var(--accent);
+      }
+      .project-card {
+        flex: 0 0 80%;
+        max-width: 500px;
+        margin-right: 2rem;
+      }
+      @media (min-width: 768px) {
+        .project-card {
+          flex: 0 0 40%;
+        }
+      }
+
+      /* Coder Logo Animation Styles */
+      #logo-anim-wrapper {
+        transform-style: preserve-3d;
+        transform: perspective(1000px);
+        transition: transform 0.1s ease-out;
+        position: relative;
+        width: 12rem; /* 192px */
+        height: 12rem; /* 192px */
+      }
+      @media (min-width: 768px) {
+        #logo-anim-wrapper {
+          width: 16rem; /* 256px */
+          height: 16rem; /* 256px */
+        }
+      }
+      .coder-logo-symbol {
+        opacity: 0;
+        animation: fade-cycle 9s linear infinite;
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+      }
+
+      .coder-logo-symbol:nth-child(1) {
+        animation-delay: 0s;
+      }
+      .coder-logo-symbol:nth-child(2) {
+        animation-delay: 3s;
+      }
+      .coder-logo-symbol:nth-child(3) {
+        animation-delay: 6s;
+      }
+
+      @keyframes fade-cycle {
+        0% {
+          opacity: 0;
+          transform: scale(0.95);
+        }
+        11% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        33% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        44% {
+          opacity: 0;
+          transform: scale(0.95);
+        }
+        100% {
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header & Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-main/80 backdrop-blur-sm">
+      <div
+        class="container mx-auto px-6 py-4 flex justify-between items-center border-b-2 border-strong"
+      >
+        <a href="#" class="magnetic text-2xl font-black tracking-tighter">
+          VISHWA<span class="accent-color">.</span>
+        </a>
+        <nav class="hidden md:flex space-x-8 font-bold">
+          <a href="#about" class="magnetic">About</a>
+          <a href="#projects" class="magnetic">Projects</a>
+          <a href="#contact" class="magnetic">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container mx-auto px-6">
+      <!-- Hero Section -->
+      <section id="home" class="min-h-screen flex items-center pt-20">
+        <div class="grid md:grid-cols-2 gap-8 items-center w-full">
+          <!-- Left side: Text content -->
+          <div class="z-10">
+            <p
+              class="text-lg md:text-xl text-accent-color font-bold mb-4 reveal"
+            >
+              VISHWA
+            </p>
+            <h1
+              class="text-5xl md:text-7xl font-black tracking-tighter reveal"
+              style="transition-delay: 100ms"
+            >
+              Creative Developer
+            </h1>
+            <p
+              class="text-lg md:text-xl max-w-lg mt-6 text-gray-300 reveal"
+              style="transition-delay: 200ms"
+            >
+              I build immersive and user-friendly web experiences from my base
+              in Sri Lanka.
+            </p>
+          </div>
+          <!-- Right side: Animated Code Block -->
+          <div
+            id="code-logo-container"
+            class="relative w-full h-full min-h-[300px] md:min-h-[auto] flex items-center justify-center z-0 reveal"
+            style="transition-delay: 300ms"
+          >
+            <div id="logo-anim-wrapper">
+              <!-- Symbol 1: </> -->
+              <svg class="coder-logo-symbol" viewBox="0 0 100 100">
+                <path
+                  d="M30 20 L10 50 L30 80"
+                  stroke-width="8"
+                  stroke-linecap="round"
+                  stroke="var(--accent)"
+                  fill="none"
+                />
+                <path
+                  d="M70 20 L90 50 L70 80"
+                  stroke-width="8"
+                  stroke-linecap="round"
+                  stroke="var(--accent)"
+                  fill="none"
+                />
+                <path
+                  d="M60 15 L40 85"
+                  stroke-width="8"
+                  stroke-linecap="round"
+                  stroke="var(--text-main)"
+                  fill="none"
+                />
+              </svg>
+              <!-- Symbol 2: {} -->
+              <svg class="coder-logo-symbol" viewBox="0 0 100 100">
+                <path
+                  d="M35 20 C 15 20, 15 80, 35 80"
+                  stroke-width="8"
+                  stroke-linecap="round"
+                  stroke="var(--accent)"
+                  fill="none"
+                />
+                <path
+                  d="M65 20 C 85 20, 85 80, 65 80"
+                  stroke-width="8"
+                  stroke-linecap="round"
+                  stroke="var(--accent)"
+                  fill="none"
+                />
+              </svg>
+              <!-- Symbol 3: () -->
+              <svg class="coder-logo-symbol" viewBox="0 0 100 100">
+                <path
+                  d="M35 20 C 25 35, 25 65, 35 80"
+                  stroke-width="8"
+                  stroke-linecap="round"
+                  stroke="var(--accent)"
+                  fill="none"
+                />
+                <path
+                  d="M65 20 C 75 35, 75 65, 65 80"
+                  stroke-width="8"
+                  stroke-linecap="round"
+                  stroke="var(--accent)"
+                  fill="none"
+                />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills Marquee Section -->
+      <section class="py-12 border-y-2 border-strong -mx-6 px-6 reveal">
+        <div class="marquee">
+          <div class="marquee-content font-bold text-2xl">
+            <span class="mx-4">HTML</span> &bull;
+            <span class="mx-4">CSS</span> &bull;
+            <span class="mx-4">JavaScript</span> &bull;
+            <span class="mx-4">React.js</span> &bull;
+            <span class="mx-4">Node.js</span> &bull;
+            <span class="mx-4">Tailwind CSS</span> &bull;
+            <span class="mx-4">MongoDB</span> &bull;
+            <span class="mx-4">Firebase</span> &bull;
+            <span class="mx-4">HTML</span> &bull;
+            <span class="mx-4">CSS</span> &bull;
+            <span class="mx-4">JavaScript</span> &bull;
+            <span class="mx-4">React.js</span> &bull;
+            <span class="mx-4">Node.js</span> &bull;
+            <span class="mx-4">Tailwind CSS</span> &bull;
+            <span class="mx-4">MongoDB</span> &bull;
+            <span class="mx-4">Firebase</span> &bull;
+          </div>
+        </div>
+      </section>
+
+      <!-- About Me Section -->
+      <section id="about" class="py-24 md:py-32">
+        <div class="grid md:grid-cols-5 gap-8 md:gap-16 items-center">
+          <div class="md:col-span-3 reveal">
+            <h2 class="text-4xl md:text-5xl font-black tracking-tighter mb-6">
+              About Me.
+            </h2>
+            <div class="text-lg space-y-4 font-medium text-gray-300">
+              <p>
+                As a software engineering student at Sabaragamuwa University of
+                Sri Lanka, I have a profound passion for transforming complex
+                challenges into clean, efficient, and user-centric code. My
+                expertise is in full-stack development, and I am driven by the
+                process of building seamless applications from idea to
+                deployment.
+              </p>
+            </div>
+          </div>
+          <div class="md:col-span-2 reveal" style="transition-delay: 100ms">
+            <div class="border-strong rounded-lg p-2">
+              <img
+                src="./vishwa.jpg"
+                alt="A portrait of vishwa"
+                class="rounded-md w-full h-auto object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects Section (Horizontal Scroll) -->
+      <section
+        id="projects"
+        class="horizontal-scroll-wrapper -mx-6 px-6 reveal"
+      >
+        <h2
+          class="text-4xl md:text-5xl font-black tracking-tighter text-center md:text-left mb-12"
+        >
+          Selected Works.
+        </h2>
+        <div class="horizontal-scroll-container">
+          <!-- Project Card 1 -->
+          <div class="project-card bg-[#1C1C1C] border-strong rounded-lg p-6">
+            <h3 class="text-3xl font-black mb-2">E-commerce Platform</h3>
+            <p class="text-gray-300 mb-4">
+              A full-featured e-commerce website built with the MERN stack.
+            </p>
+            <a
+              href="#"
+              target="_blank"
+              class="magnetic font-bold text-lg inline-block"
+              >View Project &rarr;</a
+            >
+          </div>
+          <!-- Project Card 2 -->
+          <div class="project-card bg-[#1C1C1C] border-strong rounded-lg p-6">
+            <h3 class="text-3xl font-black mb-2">Task Management App</h3>
+            <p class="text-gray-300 mb-4">
+              A Kanban-style task app with real-time collaboration via Firebase.
+            </p>
+            <a
+              href="#"
+              target="_blank"
+              class="magnetic font-bold text-lg inline-block"
+              >View Project &rarr;</a
+            >
+          </div>
+          <!-- Project Card 3 -->
+          <div class="project-card bg-[#1C1C1C] border-strong rounded-lg p-6">
+            <h3 class="text-3xl font-black mb-2">Weather Dashboard</h3>
+            <p class="text-gray-300 mb-4">
+              A sleek weather dashboard using a third-party API for live data.
+            </p>
+            <a
+              href="#"
+              target="_blank"
+              class="magnetic font-bold text-lg inline-block"
+              >View Project &rarr;</a
+            >
+          </div>
+          <!-- Project Card 4 (Add more as needed) -->
+          <div
+            class="project-card bg-accent border-strong rounded-lg p-6 text-black"
+          >
+            <h3 class="text-3xl font-black mb-2">Your Next Project?</h3>
+            <p class="mb-4">
+              I'm currently available for freelance work and new opportunities.
+            </p>
+            <a href="#contact" class="magnetic font-bold text-lg inline-block"
+              >Let's Talk &rarr;</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="py-24 md:py-32 reveal">
+        <div class="text-center">
+          <h2 class="text-4xl md:text-6xl font-black tracking-tighter mb-4">
+            Have a project?
+          </h2>
+          <a
+            href="mailto:your.email@example.com"
+            class="magnetic text-4xl md:text-6xl font-black tracking-tighter accent-color hover:underline"
+          >
+            Let's Talk.
+          </a>
+        </div>
+
+        <form class="max-w-xl mx-auto mt-16 space-y-6">
+          <div>
+            <label for="name" class="sr-only">Name</label>
+            <input
+              type="text"
+              name="name"
+              id="name"
+              placeholder="Your Name"
+              class="w-full bg-[#1C1C1C] border-2 border-strong p-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent transition-all duration-300"
+            />
+          </div>
+          <div>
+            <label for="email" class="sr-only">Email</label>
+            <input
+              type="email"
+              name="email"
+              id="email"
+              placeholder="Your Email"
+              class="w-full bg-[#1C1C1C] border-2 border-strong p-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent transition-all duration-300"
+            />
+          </div>
+          <div>
+            <label for="message" class="sr-only">Message</label>
+            <textarea
+              name="message"
+              id="message"
+              rows="5"
+              placeholder="Your Message"
+              class="w-full bg-[#1C1C1C] border-2 border-strong p-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent transition-all duration-300"
+            ></textarea>
+          </div>
+          <div class="text-center">
+            <button
+              type="submit"
+              class="magnetic bg-accent text-black font-bold py-4 px-8 rounded-lg border-2 border-strong hover:bg-opacity-90 transition-all duration-300"
+            >
+              Send Message
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-6 border-t-2 border-strong">
+      <div
+        class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center text-center md:text-left font-semibold"
+      >
+        <p>&copy; 2025 vishwa</p>
+        <div class="flex gap-6 mt-4 md:mt-0">
+          <a href="#" class="magnetic">GitHub</a>
+          <a href="#" class="magnetic">LinkedIn</a>
+          <a href="#" class="magnetic">Twitter</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Magnetic Buttons/Links
+        const magneticElements = document.querySelectorAll(".magnetic");
+        magneticElements.forEach((el) => {
+          el.addEventListener("mousemove", function (e) {
+            const rect = this.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
+
+            gsap.to(this, {
+              x: x * 0.3,
+              y: y * 0.3,
+              duration: 0.8,
+              ease: "elastic.out(1, 0.3)",
+            });
+          });
+
+          el.addEventListener("mouseleave", function () {
+            gsap.to(this, {
+              x: 0,
+              y: 0,
+              duration: 0.5,
+              ease: "power2.out",
+            });
+          });
+        });
+
+        // Scroll Reveal Animation
+        const revealElements = document.querySelectorAll(".reveal");
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+        revealElements.forEach((el) => observer.observe(el));
+
+        // Code Logo Parallax Effect
+        const codeContainer = document.getElementById("code-logo-container");
+        if (codeContainer) {
+          const codeWindow = codeContainer.querySelector("#logo-anim-wrapper");
+
+          codeContainer.addEventListener("mousemove", (e) => {
+            const rect = codeContainer.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+
+            const rotateX = ((y - centerY) / centerY) * -8; // Max rotation 8 degrees
+            const rotateY = ((x - centerX) / centerX) * 8; // Max rotation 8 degrees
+
+            gsap.to(codeWindow, {
+              rotationX: rotateX,
+              rotationY: rotateY,
+              duration: 0.5,
+              ease: "power1.out",
+            });
+          });
+
+          codeContainer.addEventListener("mouseleave", () => {
+            gsap.to(codeWindow, {
+              rotationX: 0,
+              rotationY: 0,
+              duration: 0.5,
+              ease: "power1.out",
+            });
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
